@@ -11,7 +11,14 @@
 ## 1. Governance Rules for Task Progression
 
 Per mandatory governance rules:
-- Every task has a single accountable owner.
+- **Lead / Orchestrator:** Canonical requirements, architecture, task assignments, interface contracts, priorities, integration decisions, release readiness.
+- **Specialist A (Data & Licensing Engineer):** Ingestion pipelines, FuelCast synthetic fixtures, IMO MEPC.391(81) LCA service, Open-Meteo REST service & offline cache.
+- **Specialist B (Machine Learning & Physics Engineer):** Hydrodynamic resistance baseline, classical regressors, quantum-inspired Q-KRR predictor, leakage audit, chronological & LOVO evaluation harness.
+- **Specialist C (Independent Scientific & Optimization Reviewer):** Independent mathematical review of formulation, constraints, data assumptions, delta-potential QPSO equations, and impartial benchmarking auditor.
+- **Specialist D (Product Architecture & Full-Stack UI Engineer):** API schemas, FastAPI router integration, SSE streamer, modern React/Vite web UI, glassmorphic design system, 3D Pareto explorer, reporting.
+
+Execution Rules:
+- Every task has a single accountable owner. Single-file ownership is strictly enforced.
 - Status values strictly reflect reality: `planned`, `in progress`, `implemented`, `tested`, `verified`, `blocked`.
 - **No False Completion:** A task cannot be marked `tested` without test execution logs; it cannot be marked `verified` without lead inspection and cross-module integration.
 - Tasks with file or logical dependencies cannot begin until their prerequisites are verified.
@@ -31,16 +38,18 @@ Per mandatory governance rules:
 
 ---
 
-## 3. Phase 1: Environment Setup, Runtimes, and Data Ingestion [READY]
+## 3. Phase 1: Environment Setup, Runtimes, and Data Ingestion [IN PROGRESS]
 
 | Task ID | Task Description | Owner | Status | Target Files | Prerequisites | Acceptance Tests |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **T1.1** | Python 3.11 Runtime Provisioning & Virtualenv Setup | Lead | `blocked` | `backend/requirements.txt`, `.venv/` | User Approval | `python --version` returns 3.11+; `pip list` confirms clean venv. |
+| **T1.1** | Python 3.11 Runtime Provisioning & Virtualenv Setup | Lead | `verified` | `backend/requirements.txt`, `.venv/` | User Approval Granted | Verified: Python 3.11.9, pip 24.0, isolated `.venv` created. |
 | **T1.2** | Core Backend Dependencies Installation | Lead | `planned` | `backend/requirements.txt` | T1.1 | `pytest`, `fastapi`, `numpy`, `scipy`, `pandas`, `pyarrow`, `scikit-learn` import cleanly. |
 | **T1.3** | FuelCast Deterministic Ingestion & Synthetic Fixture Service | Specialist A | `planned` | `backend/app/services/fuelcast_service.py`, `backend/tests/fixtures/synthetic_voyage.parquet` | T1.2 | `test_fuelcast_ingestion.py` passes; verifies zero leakage columns; CC BY-NC-ND compliance check. |
 | **T1.4** | IMO MEPC.391(81) Well-to-Wake LCA Service | Specialist A | `planned` | `backend/app/services/lca_service.py`, `backend/tests/test_emissions_lca.py` | T1.2 | `test_emissions_lca.py` passes; verifies exact WtW factors for VLSFO, MGO, LNG slip, Methanol, Ammonia. |
 | **T1.5** | Open-Meteo REST Client & Offline Marine Cache | Specialist A | `planned` | `backend/app/services/weather_service.py`, `backend/tests/test_weather_service.py` | T1.2 | `test_weather_service.py` passes; verifies live API query and offline fallback on simulated network drop. |
-| **T1.6** | Frontend Vite + React Initialization & Design Tokens | Specialist D | `planned` | `frontend/package.json`, `frontend/vite.config.js`, `frontend/src/styles/` | None (Can run parallel to T1.1) | `npm run build` succeeds; verifies Vanilla CSS tokens, dark mode palette, and zero Tailwind dependency. |
+| **T1.6** | Frontend Vite + React Initialization & Design Tokens | Specialist D | `planned` | `frontend/package.json`, `frontend/vite.config.js`, `frontend/src/styles/` | None (Runs parallel to T1.1) | `npm run build` succeeds; verifies Vanilla CSS tokens, dark mode palette, and zero Tailwind dependency. |
+| **T1.7** | Feature Engineering & Leakage Protocol Verification | Specialist B | `planned` | `backend/app/models/feature_contract.py` | T1.2 | `test_leakage_contract.py` passes; automated assertion rejecting `sea_hours`, `distance`, `total_co2`. |
+| **T1.8** | Independent Scientific Formulation & Benchmark Protocol Audit | Specialist C | `planned` | `reports/SPECIALIST_C_INDEPENDENT_AUDIT.md` | T1.2 | Formal sign-off on MINLP-MOOP constraints, delta-potential QPSO equations, and 4,000-eval budget parity. |
 
 ---
 

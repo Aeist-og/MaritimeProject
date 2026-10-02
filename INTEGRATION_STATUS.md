@@ -12,7 +12,7 @@
 
 ```
 [Phase 0: Multi-Agent Audit & Specifications] ──────► 100% COMPLETE & VERIFIED (Commit 5d0717e)
-[Phase 1: Environment & Data Ingestion]       ──────► BLOCKED (Awaiting User Approval for Python 3.11 Runtime)
+[Phase 1: Environment & Data Ingestion]       ──────► IN PROGRESS (Python 3.11 Verified, Virtualenv Active)
 [Phase 2: Physics Baseline & Q-KRR Predictor] ──────► PLANNED (Awaiting Phase 1)
 [Phase 3: MO-QPSO Optimization Core]          ──────► PLANNED (Awaiting Phase 2)
 [Phase 4: API Layer & Automated Testing]      ──────► PLANNED (Awaiting Phase 3)
@@ -31,7 +31,7 @@
 | **Regulatory Carbon Model** | `verified` | `DATA_SOURCES.md`, `DATA_DICTIONARY.md` | IMO MEPC.391(81) WtW factors baselined; superseded MEPC.376(80). | None |
 | **Mathematical Formulation**| `verified` | `MATHEMATICAL_FORMULATION.md` | MINLP-MOOP equations, QPSO wavefunctions, QIEA gates derived. | None |
 | **API Contract Baseline** | `verified` | `API_CONTRACTS.md` | Strict JSON schemas, Pydantic types, error formats defined. | None |
-| **Python 3.11 Runtime** | `blocked` | `backend/requirements.txt` | PowerShell check: WindowsApps alias detected, executable missing. | **BLOCKED:** User approval needed for `winget install Python.Python.3.11`. |
+| **Python 3.11 Runtime** | `verified` | `backend/requirements.txt`, `.venv/` | User-approved install: Python 3.11.9, pip 24.0, isolated `.venv` active. | None |
 | **Node.js / NPM Runtime** | `verified` | Workspace environment | `node -v` $\to$ v24.19.0, `npm -v` $\to$ 11.17.0 confirmed. | None |
 | **Git Version Control** | `verified` | `.git/` repository | Git init complete; initial Phase 0 commit `5d0717e` logged. | None |
 | **FuelCast Ingestion Engine**| `planned` | `backend/app/services/fuelcast_service.py` | Implementation planned in Task T1.3. | Depends on T1.1 |
