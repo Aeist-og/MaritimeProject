@@ -27,10 +27,12 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Operating system & IDE
-.DS_Store
-Thumbs.db
-*.swp
-*.bak
-.idea/
-.vscode/
+# Secrets and environment variables
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.token
+credentials.json
+
