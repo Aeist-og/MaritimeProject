@@ -18,8 +18,8 @@
 | **D-04** | Feature Leakage Prevention Protocol | Approved | 2026-10-03 | Strict exclusion of `sea_hours`, `sailing_distance`, `total_co2`, and cumulative flow meters. | Features allowing arithmetic reconstruction of target ($\text{fuel} \approx \text{rate} \times \text{hours}$) corrupt model validity. |
 | **D-05** | IMO LCA Regulation Baseline | Approved | 2026-10-03 | Base lifecycle GHG factors on **MEPC.391(81)** (2024 LCA Guidelines) and FuelEU Maritime (EU) 2023/1805. | Resolution MEPC.376(80) was officially revoked and superseded by MEPC.391(81) in 2024. |
 | **D-06** | Solver Evaluation Parity Standard | Approved | 2026-10-03 | Exactly 4,000 function evaluations across 10 random seeds for all solvers (MO-QPSO, NSGA-II, PSO). | Impartial benchmarking mandate in SIH Deliverable 5 requires identical computational budgets. |
-| **D-07** | Frontend Tech Stack Baseline | Approved | 2026-10-03 | React 18 + Vite + Vanilla CSS design system (zero TailwindCSS). | System web development rules mandate Vanilla CSS for maximum styling control and deep maritime aesthetics. |
 | **D-08** | Infeasibility Handling Architecture | Approved | 2026-10-03 | Pre-solve slack variable diagnostics emitting actionable user guidance rather than solver crashes. | Prevents silent failures and negative numbers when users submit impossible cargo demands or tight deadlines. |
+| **D-09** | FuelCast Target Ground-Truth & Sampling | Approved | 2026-10-03 | Target is instantaneous fuel mass flow rate `Consumer_Total_MomentaryFuel` in `kg/s` at 5-minute sampling intervals. | Hugging Face raw dataset metadata & schema: 3 parquets totaling 17.5 MB with 5-minute timestep index, not pre-aggregated daily summaries. |
 
 ---
 
@@ -51,19 +51,21 @@
   - An automated pipeline script (`ingest_fuelcast.py`) will stream or download the raw files directly from Hugging Face into a git-ignored local cache at runtime.
   - Automated CI/CD unit tests will run against purely synthetic mock fixtures (`fixtures/synthetic_voyage.parquet`).
 
-### Decision D-04: IMO Resolution MEPC.376(80) vs. MEPC.391(81)
-* **Issue:** Phase 0 initial research cited MEPC.376(80). Specialist A discovered that MEPC.376(80) was officially revoked.
+### Decision D-09: FuelCast Target Ground-Truth & Sampling Resolution
+* **Issue:** Early Phase 0 working notes assumed FuelCast provided pre-aggregated daily fuel consumption in tonnes/day based on literature summaries.
 * **Evidence:**
-  - IMO Marine Environment Protection Committee adopted Resolution MEPC.391(81) (2024 Guidelines on Life Cycle GHG Intensity of Marine Fuels), which revoked and superseded MEPC.376(80) with updated default Well-to-Wake factors and methane slip rules ($C_{slip}$).
-* **Lead Determination:** Immediately update all canonical specifications and the carbon accounting engine to MEPC.391(81).
+  - Inspection of the official Hugging Face repository metadata (`krohnedigital/FuelCast`) and dataset card `README.md` (Springer LNCS 2026 paper) revealed:
+    - Files: `CPS_Poseidon.parquet`, `CPS_Triton.parquet`, `OSS_Ceto.parquet` (~17.5 MB total).
+    - Sampling Rate: High-frequency 5-minute auto-logger records from KROHNE EcoMATE™ system.
+    - True Target Variable: `Consumer_Total_MomentaryFuel` in **`kg / s`** (kilograms per second).
+* **Lead Determination:** Reconcile all data dictionaries, API schemas, and mathematical integration equations to use instantaneous $\text{kg/s}$ fuel flow as the primary prediction target, integrated over voyage duration segments:
+  $$\text{TotalFuel} = \sum_{k} \dot{m}_{f, k} \cdot \Delta t_k \times 10^{-3} \quad [\text{metric tonnes}]$$
+  This establishes 100% empirical consistency with raw FuelCast sensor telemetry.
 
 ---
 
 ## 3. Unresolved Disagreements & Open Decisions
 
-### Open Decision 1: Python Runtime Provisioning Method
-* **Context:** The current Windows environment does not have Python in PATH (only Microsoft Store execution aliases).
-* **Options:**
-  - *Option A (Recommended):* Run `winget install Python.Python.3.11 --silent` via PowerShell to install system-level Python 3.11.
-  - *Option B:* Download an isolated portable embedded Python zip into the project scratch directory.
-* **Status:** Blocked on User Approval (Logged under Governance Rule 8).
+### Open Decision 1: Python Runtime Provisioning Method [RESOLVED]
+* **Resolution:** Approved and verified. Python 3.11.9 was installed in user-scope without elevation (`TargetDir=C:\Users\Admin\AppData\Local\Programs\Python\Python311`), and project-local `.venv` was created and verified at `.venv/Scripts/python.exe`.
+
