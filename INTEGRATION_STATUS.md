@@ -33,7 +33,7 @@
 | **API Contract Baseline** | `verified` | `API_CONTRACTS.md` | Strict JSON schemas, Pydantic types, error formats defined. | None |
 | **Python 3.11 Runtime** | `verified` | `backend/requirements.txt`, `.venv/` | User-approved install: Python 3.11.9, pip 24.0, isolated `.venv` active. | None |
 | **Node.js / NPM Runtime** | `verified` | Workspace environment | `node -v` $\to$ v24.19.0, `npm -v` $\to$ 11.17.0 confirmed. | None |
-| **Git Version Control** | `verified` | `.git/` repository | Git init complete; initial Phase 0 commit `5d0717e` logged. | None |
+| **Git Version Control & Remote Sync** | `verified` | `.git/`, `origin/main` | Reconciled with `https://github.com/Aeist-og/MaritimeProject`, Apache-2.0 LICENSE preserved, HEAD `175a49c` synchronized. | None |
 | **FuelCast Ingestion Engine**| `planned` | `backend/app/services/fuelcast_service.py` | Implementation planned in Task T1.3. | Depends on T1.1 |
 | **Hydrodynamic Resistance**| `planned` | `backend/app/models/physics_baseline.py` | Implementation planned in Task T2.1. | Depends on T1.1 |
 | **Quantum-Inspired Predictor**| `planned` | `backend/app/models/quantum_predictor.py` | Implementation planned in Task T2.3. | Depends on T1.3 |
