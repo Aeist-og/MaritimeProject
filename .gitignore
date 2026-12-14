@@ -30,6 +30,7 @@ frontend/.vite/
 # Secrets and environment variables
 .env
 .env.*
+!.env.example
 *.env
 *.pem
 *.key
